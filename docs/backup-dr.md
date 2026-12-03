@@ -74,8 +74,10 @@ PII artifacts, even encrypted, require an access-controlled backup location
 - A `counts.json` manifest (key-table row counts) is written at dump time.
 - A second job restores the artifact into a throwaway `postgres:17` service
   and runs `verify-pg-backup.js --counts=counts.json` — every dump is
-  restore-verified the moment it is taken. A red scheduled run emails the
-  repo owner (GitHub default).
+  restore-verified the moment it is taken. In `--counts` mode the 90-day
+  "most recent `users` row" check only reports (a quiet DB is not a backup
+  defect); run without `--counts` (monthly drill) it still fails. A red
+  scheduled run emails the repo owner (GitHub default).
 - Actions minutes: the job is ~3 min/day ≈ 90 min/month — well inside the
   2,000 free monthly minutes for private repos.
 
