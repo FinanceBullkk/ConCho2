@@ -35,7 +35,7 @@ COPY --from=builder /app/client/dist ./client/dist
 # Metadata
 LABEL org.opencontainers.image.title="TMS v2" \
       org.opencontainers.image.description="Training Management System" \
-      org.opencontainers.image.source="https://github.com/FinanceBullkk/ConCho2"
+      org.opencontainers.image.source="https://github.com/FinanceBullkk/training-tms"
 
 USER tms
 
